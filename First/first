@@ -1,0 +1,424 @@
+# 01. Introduction to Spring Framework
+
+## 1. What is Spring Framework?
+
+Spring is an open-source, lightweight Java framework used to develop enterprise-level Java applications.
+
+It provides infrastructure support to Java developers so they can develop applications easily without writing repetitive and complex code.
+
+Spring simplifies Java application development by providing features such as:
+
+- Dependency Injection (DI)
+- Inversion of Control (IoC)
+- Aspect-Oriented Programming (AOP)
+- Transaction Management
+- Database Connectivity
+- MVC Architecture
+- Integration with other frameworks
+
+**Definition:**
+
+Spring Framework is an open-source Java framework that simplifies enterprise application development by providing features like IoC, Dependency Injection, AOP and transaction management.
+
+## 2. Why do we use Spring Framework?
+
+In traditional Java development, developers need to create and manage objects manually.
+
+This creates several problems:
+
+1. Tight coupling between classes.
+2. Difficult object management.
+3. More repetitive code.
+4. Difficult maintenance.
+5. Difficult unit testing.
+6. Increased development complexity.
+
+Spring solves these problems by managing objects and their dependencies automatically through its IoC container.
+
+### Example: Without Spring
+
+```java
+class Engine {
+    void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+class Car {
+    Engine engine = new Engine();
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is running");
+    }
+}
+```
+
+Here, the Car class creates the Engine object manually using the `new` keyword.
+
+Therefore, Car is tightly coupled with Engine.
+
+### Example: With Spring
+
+```java
+@Component
+class Engine {
+    void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+@Component
+class Car {
+
+    private Engine engine;
+
+    @Autowired
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is running");
+    }
+}
+```
+
+Here, Spring manages the Engine and Car objects and injects the Engine dependency into Car.
+
+This reduces tight coupling and makes object management easier.
+
+## 3. Important Features of Spring Framework
+
+### 3.1 Lightweight
+
+Spring is called lightweight because its core container has relatively low overhead and allows developers to use only the modules they need.
+
+### 3.2 Dependency Injection (DI)
+
+Dependency Injection is a design pattern in which an object receives its dependent objects from an external source instead of creating them manually.
+
+Example:
+
+A Car requires an Engine to work.
+
+Instead of creating the Engine object inside the Car class, Spring injects the Engine object into the Car class.
+
+### 3.3 Inversion of Control (IoC)
+
+IoC is a principle in which the control of object creation and management is transferred from the developer to the Spring IoC container.
+
+In traditional Java:
+
+Developer creates and manages objects.
+
+In Spring:
+
+Spring IoC container creates and manages objects.
+
+### 3.4 Aspect-Oriented Programming (AOP)
+
+AOP is used to separate common functionalities from business logic.
+
+Examples of common functionalities:
+
+- Logging
+- Security
+- Transaction management
+- Performance monitoring
+
+### 3.5 Transaction Management
+
+Spring provides transaction management support to maintain data consistency during database operations.
+
+It supports declarative and programmatic transaction management.
+
+### 3.6 Database Integration
+
+Spring provides database integration through technologies such as:
+
+- JdbcTemplate
+- Spring Data JDBC
+- Spring Data JPA
+- ORM integration
+
+## 4. What is IoC Container?
+
+IoC stands for Inversion of Control.
+
+The IoC container is the main component of Spring responsible for:
+
+1. Creating objects.
+2. Configuring objects.
+3. Injecting dependencies.
+4. Managing object lifecycle.
+5. Destroying objects when required.
+
+Objects managed by the Spring IoC container are called **Spring Beans**.
+
+### Types of IoC Containers
+
+Spring provides two main IoC container interfaces:
+
+1. BeanFactory
+2. ApplicationContext
+
+#### A. BeanFactory
+
+BeanFactory is the basic IoC container provided by Spring.
+
+It provides basic functionality for creating and managing Spring Beans.
+
+#### B. ApplicationContext
+
+ApplicationContext is an advanced IoC container that extends BeanFactory.
+
+It provides additional features such as:
+
+- Internationalization.
+- Event publication.
+- Resource loading.
+- Integration with Spring features.
+
+**Important:** ApplicationContext is commonly used in modern Spring applications.
+
+## 5. What is a Spring Bean?
+
+A Spring Bean is an object that is created, configured and managed by the Spring IoC container.
+
+Example:
+
+```java
+@Component
+class Student {
+
+    void display() {
+        System.out.println("Student Details");
+    }
+}
+```
+
+Here, `@Component` tells Spring that the Student class should be detected and managed as a Spring Bean when component scanning is configured.
+
+## 6. What is Dependency Injection?
+
+Dependency Injection is a technique through which Spring provides the required objects to another object.
+
+### Types of Dependency Injection
+
+There are three commonly discussed types:
+
+1. Constructor Injection
+2. Setter Injection
+3. Field Injection
+
+### A. Constructor Injection
+
+In constructor injection, dependencies are provided through the class constructor.
+
+```java
+@Component
+class Engine {
+}
+
+@Component
+class Car {
+
+    private final Engine engine;
+
+    @Autowired
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+}
+```
+
+Advantages:
+
+- Recommended approach for mandatory dependencies.
+- Supports immutable fields.
+- Makes unit testing easier.
+
+### B. Setter Injection
+
+In setter injection, dependencies are provided through setter methods.
+
+```java
+@Component
+class Engine {
+}
+
+@Component
+class Car {
+
+    private Engine engine;
+
+    @Autowired
+    public void setEngine(Engine engine) {
+        this.engine = engine;
+    }
+}
+```
+
+Advantages:
+
+- Useful for optional dependencies.
+- Allows dependency changes after object creation.
+
+### C. Field Injection
+
+In field injection, dependencies are injected directly into class variables.
+
+```java
+@Component
+class Engine {
+}
+
+@Component
+class Car {
+
+    @Autowired
+    private Engine engine;
+}
+```
+
+Note: Field injection is possible, but constructor injection is generally preferred because it makes dependencies explicit and improves testability.
+
+## 7. What is Tight Coupling?
+
+Tight coupling means two classes are highly dependent on each other.
+
+A change in one class may require changes in another class.
+
+Example:
+
+```java
+class Car {
+
+    Engine engine = new Engine();
+}
+```
+
+Here, Car directly creates the Engine object.
+
+Therefore, both classes are tightly coupled.
+
+## 8. What is Loose Coupling?
+
+Loose coupling means classes are less dependent on the internal implementation of other classes.
+
+Example:
+
+```java
+interface Vehicle {
+    void start();
+}
+
+class Engine implements Vehicle {
+
+    public void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+class Car {
+
+    private Vehicle vehicle;
+
+    Car(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
+}
+```
+
+Here, Car depends on the Vehicle interface rather than directly creating a particular implementation.
+
+This makes the application more flexible and easier to maintain.
+
+## 9. Spring Framework Architecture
+
+Spring Framework is divided into multiple modules.
+
+### Main modules
+
+**1. Core Container**
+
+Responsible for IoC and Dependency Injection.
+
+Important components:
+
+- spring-core
+- spring-beans
+- spring-context
+- spring-expression
+
+**2. Data Access / Integration**
+
+Provides database and transaction-related support.
+
+Important components:
+
+- JDBC
+- ORM
+- Transactions
+- OXM
+- JMS
+
+**3. Web Layer**
+
+Provides support for web application development.
+
+Important components:
+
+- Spring Web
+- Spring Web MVC
+- WebSocket
+
+**4. AOP**
+
+Provides Aspect-Oriented Programming support.
+
+**5. Test**
+
+Provides testing support for Spring applications.
+
+## 10. Important Spring Annotations
+
+| Annotation | Purpose |
+|---|---|
+| `@Component` | Marks a class as a Spring-managed component |
+| `@Service` | Indicates a service-layer component |
+| `@Repository` | Indicates a repository/data-access component |
+| `@Controller` | Marks an MVC controller |
+| `@RestController` | Marks a REST controller |
+| `@Autowired` | Injects a dependency |
+| `@Configuration` | Declares a configuration class |
+| `@Bean` | Declares a Spring Bean through a method |
+| `@ComponentScan` | Configures component scanning |
+| `@Qualifier` | Selects a particular bean when multiple candidates exist |
+
+## 11. Difference Between Spring and Spring Boot
+
+| Spring Framework | Spring Boot |
+|---|---|
+| Provides core application development features | Simplifies Spring application development |
+| Requires more manual configuration in many setups | Provides auto-configuration |
+| Dependency configuration can require more effort | Provides starter dependencies |
+| Server configuration may be manual | Supports embedded servers |
+| Offers the core framework | Built on top of Spring Framework |
+
+**Important:** Spring Boot is not a replacement for Spring Framework. It is built on top of Spring and simplifies application setup and configuration.
+
+## 12. Advantages of Spring Framework
+
+1. Reduces boilerplate code.
+2. Supports loose coupling.
+3. Provides Dependency Injection.
+4. Simplifies object management.
+5. Supports modular development.
+6. Improves application maintainability.
+7. Supports transaction management.
+8. Provides integration with other Java technologies.
+9. Makes unit testing easier.
+
